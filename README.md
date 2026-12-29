@@ -109,88 +109,50 @@ The long-term objective is to develop the capabilities required to research and 
 
 ## 3. Repository Structure
 
+The project uses a `src` layout: all runnable code lives in the installable
+package `fml` (short for Foundation Model Lab), and tests import it as `import fml`.
+
 ```text
 foundation-model-lab/
 ├── README.md
 ├── AGENTS.md
+├── LEARNING.md
 ├── pyproject.toml
 │
-├── foundations/
-│   ├── mathematics/
-│   ├── deep_learning/
-│   └── pytorch/
+├── src/
+│   └── fml/                       # installable package (`import fml`)
+│       ├── foundations/           # mathematics, deep_learning, pytorch
+│       ├── models/                # components, transformer, llm, vlm, vla, world_model
+│       ├── algorithms/            # optimization, reinforcement_learning, preference_optimization, llm_rl, imitation_learning
+│       ├── training/              # pretraining, sft, preference, reinforcement_learning, multimodal, embodied
+│       ├── data/                  # tokenization, preprocessing, datasets, sampling
+│       ├── systems/               # distributed, inference, rollout, kernels, memory
+│       ├── environments/          # classic_control, math_reasoning, code_execution, tool_use, robotics
+│       ├── applications/          # reasoning, agent, multimodal, embodied_ai
+│       └── evaluation/            # metrics, benchmarks, reward_evaluation, model_evaluation
 │
-├── models/
-│   ├── components/
-│   ├── transformer/
-│   ├── llm/
-│   ├── vlm/
-│   ├── vla/
-│   └── world_model/
-│
-├── algorithms/
-│   ├── optimization/
-│   ├── reinforcement_learning/
-│   ├── preference_optimization/
-│   ├── llm_rl/
-│   └── imitation_learning/
-│
-├── training/
-│   ├── pretraining/
-│   ├── sft/
-│   ├── preference/
-│   ├── reinforcement_learning/
-│   ├── multimodal/
-│   └── embodied/
-│
-├── data/
-│   ├── tokenization/
-│   ├── preprocessing/
-│   ├── datasets/
-│   └── sampling/
-│
-├── systems/
-│   ├── distributed/
-│   ├── inference/
-│   ├── rollout/
-│   ├── kernels/
-│   └── memory/
-│
-├── environments/
-│   ├── classic_control/
-│   ├── math_reasoning/
-│   ├── code_execution/
-│   ├── tool_use/
-│   └── robotics/
-│
-├── applications/
-│   ├── reasoning/
-│   ├── agent/
-│   ├── multimodal/
-│   └── embodied_ai/
-│
-├── evaluation/
-│   ├── metrics/
-│   ├── benchmarks/
-│   ├── reward_evaluation/
-│   └── model_evaluation/
-│
-├── experiments/
-├── research/
-│   ├── papers/
-│   ├── notes/
-│   ├── derivations/
-│   └── reproductions/
-│
-├── configs/
-├── scripts/
-└── tests/
-    ├── unit/
-    ├── integration/
-    └── numerical/
+├── tests/                         # unit / integration / numerical tests
+├── experiments/                   # experiment scripts, configs, and records
+├── docs/                          # long-form documentation
+└── research/                      # papers, notes, derivations, reproductions
 ```
 
 The repository evolves incrementally. Directories are introduced when there is a concrete learning or engineering need rather than created all at once.
+
+### 3.1 Development Commands
+
+The environment is managed with [uv](https://docs.astral.sh/uv/). `uv sync` creates `.venv`, installs
+dependencies, and installs `fml` in editable mode so code changes apply immediately.
+
+```bash
+uv sync                      # install dependencies + editable fml package
+uv run pytest                # run tests
+uv run ruff check .          # lint
+uv run ruff format .         # format
+uv run ruff check --fix .    # auto-fix lint issues (imports, pyupgrade, ...)
+```
+
+Always run Python through `uv run` so the correct interpreter and the `fml` package are used.
 
 ## 4. Learning and Research Methodology
 

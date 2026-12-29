@@ -38,8 +38,9 @@ lightning_logs/
 tensorboard/
 
 # 数据集（大文件不入库）
-data/
-datasets/
+# 仅忽略仓库根目录下的数据目录；src/fml/data/ 等 Python 包目录不受影响。
+/data/
+/datasets/
 *.npy
 *.npz
 *.h5
