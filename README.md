@@ -315,3 +315,37 @@ The intended progression is:
 **Deep Learning → Transformer → LLM → Pre-training → Post-training → Reinforcement Learning → Reasoning and Agents → Multimodal Models → VLA → World Models → Embodied Intelligence**
 
 The project is not intended to be a collection of copied implementations or tutorial notebooks. It is a continuously evolving record of independently acquired knowledge, implementations, experiments, and engineering capabilities.
+
+## 9. Environment Setup
+
+The project uses [uv](https://docs.astral.sh/uv/) for Python and dependency management.
+
+### 9.1 Requirements
+
+- NVIDIA GPU with driver 580 or newer for CUDA 13.0 support.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) — it provisions the required Python automatically; no system Python setup is needed.
+
+### 9.2 Quick Start
+
+```bash
+# Install uv (see the uv documentation for alternative installation methods)
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Create the virtual environment and install all dependencies
+# (Python 3.14 is downloaded automatically based on .python-version)
+uv sync
+
+# Verify the installation
+uv run python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+```
+
+### 9.3 Notes
+
+- `torch` is resolved from PyTorch's CUDA 13.0 index on Linux and Windows. On macOS it falls back to the CPU build from PyPI. The exact versions are pinned in `uv.lock` so `uv sync` reproduces the same environment everywhere.
+- This repository intentionally contains no regional package-mirror configuration. If PyPI is slow in your region, configure a mirror in your user-level uv config instead of committing it to the project, for example in `~/.config/uv/uv.toml`:
+
+  ```toml
+  [[index]]
+  url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+  default = true
+  ```

@@ -1,0 +1,21 @@
+[project]
+name = "foundation-model-lab"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "torch>=2.14.1",
+    "numpy>=2.6.0",
+]
+
+# CUDA 13.0 wheels for torch are published on PyTorch's own index, not PyPI.
+# Applied on Linux/Windows only; macOS falls back to the default index
+# (PyPI), which ships CPU builds of torch.
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu130", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]

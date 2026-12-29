@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# 虚拟环境（uv 管理的 .venv 不入库）
+.venv/
+
+# 测试 / 工具缓存
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# 模型权重 / checkpoint（大文件不入库）
+checkpoints/
+outputs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# 实验跟踪与日志
+runs/
+logs/
+wandb/
+mlruns/
+lightning_logs/
+tensorboard/
+
+# 数据集（大文件不入库）
+data/
+datasets/
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.parquet
+
+# 环境变量 / 密钥
+.env
+.env.*
+
+# IDE / 编辑器
+.idea/
+.vscode/
+*.swp
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# 注意：.python-version 和 uv.lock 应当提交，用于锁定环境
