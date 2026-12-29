@@ -1,73 +1,67 @@
 # Foundation Model Lab
 
-A personal research and engineering laboratory for foundation models, reinforcement learning, and embodied intelligence.
+**An AI-augmented research and engineering laboratory for foundation models, reinforcement learning, and embodied intelligence.**
+
+Foundation Model Lab is a long-term personal research and engineering project focused on understanding, implementing, training, evaluating, and optimizing foundation models.
+
+It combines first-principles learning, independent algorithm implementation, reproducible experiments, and AI-assisted engineering.
+
+The goal is not simply to learn how to use existing models and frameworks, but to develop the ability to understand their underlying mechanisms, investigate their limitations, and build better intelligent systems.
 
 ## 1. Vision
 
-Foundation Model Lab is a long-term learning and research project focused on understanding, implementing, training, and optimizing foundation models from first principles.
+The rapid advancement of AI is changing how software and machine learning systems are developed.
 
-The project aims to develop both theoretical understanding and practical engineering capabilities across the entire foundation model lifecycle:
+Code generation, debugging, documentation, and many routine engineering tasks are increasingly automated. However, understanding the underlying mechanisms, designing meaningful experiments, evaluating results, and identifying important problems remain essential technical capabilities.
 
-- Mathematical foundations and deep learning.
-- Transformer architectures and large language models.
-- Model pre-training and supervised fine-tuning.
-- Preference optimization and reinforcement learning.
-- Reasoning and agentic learning.
-- Multimodal foundation models.
-- Vision-Language-Action models and embodied intelligence.
-- Distributed training and inference systems.
+This project follows three principles:
 
-The ultimate goal is to build the capabilities required to research and engineer intelligent systems, from language models to multimodal and embodied foundation models.
+- **Understand deeply:** Develop first-principles understanding of mathematics, algorithms, models, and systems.
+- **Build independently:** Independently implement and validate important learning objectives.
+- **Leverage AI:** Use AI tools to accelerate research and engineering without outsourcing core reasoning and learning.
 
-## 2. Research Roadmap
+The long-term objective is to develop the capabilities required to research and engineer foundation models, from language models to multimodal and embodied intelligence.
 
-The project is organized into several interconnected research areas.
+## 2. Research Areas
 
-### 2.1 Foundations
+### 2.1 Mathematical and Deep Learning Foundations
 
-Build a rigorous understanding of the mathematical and computational foundations.
+- Linear Algebra
+- Calculus and Automatic Differentiation
+- Probability and Statistics
+- Numerical Optimization
+- Deep Learning Fundamentals
+- PyTorch Internals
 
-- Linear algebra
-- Calculus and automatic differentiation
-- Probability and statistics
-- Optimization
-- Deep learning fundamentals
-- PyTorch internals
-
-### 2.2 Transformer and LLM
-
-Understand and implement the fundamental components of modern language models.
+### 2.2 Transformer and Large Language Models
 
 - Tokenization and BPE
-- Embeddings and positional encoding
-- Self-attention and multi-head attention
-- Transformer architecture
-- Normalization and residual connections
-- Feed-forward networks and MoE
-- Autoregressive language modeling
-- Pre-training and scaling laws
+- Embeddings and Positional Encoding
+- Self-Attention and Multi-Head Attention
+- Transformer Architecture
+- Normalization and Residual Connections
+- Feed-Forward Networks and MoE
+- Autoregressive Language Modeling
+- Model Pre-training
+- Scaling Laws
 
 ### 2.3 Reinforcement Learning
 
-Study reinforcement learning from classical algorithms to modern LLM post-training.
-
-- Multi-armed bandits
+- Multi-Armed Bandits
 - Markov Decision Processes
 - Dynamic Programming
 - Monte Carlo and Temporal Difference Learning
-- DQN and its variants
+- DQN and Its Variants
 - Policy Gradient and REINFORCE
 - Actor-Critic
 - GAE and PPO
 - SAC and TD3
 - Reward Modeling
-- RLHF
-- DPO and other preference optimization methods
-- GRPO, RLOO, DAPO, and related algorithms
+- RLHF and RLVR
+- DPO and Other Preference Optimization Methods
+- GRPO and Its Variants
 
 ### 2.4 LLM Post-training and Reasoning
-
-Understand how foundation models acquire instruction-following and reasoning capabilities.
 
 - Supervised Fine-tuning
 - Preference Data Construction
@@ -76,11 +70,10 @@ Understand how foundation models acquire instruction-following and reasoning cap
 - Reinforcement Learning for LLMs
 - Mathematical Reasoning
 - Tool Use and Agentic Learning
-- Evaluation and Reward Hacking
+- Reward Hacking and Training Stability
+- Model Evaluation
 
 ### 2.5 Multimodal Foundation Models
-
-Extend language modeling principles to multimodal learning.
 
 - Vision Encoders
 - Vision-Language Alignment
@@ -90,8 +83,6 @@ Extend language modeling principles to multimodal learning.
 - Multimodal Post-training
 
 ### 2.6 Embodied Intelligence
-
-Explore the transition from perception and reasoning to action.
 
 - Imitation Learning
 - Behavior Cloning
@@ -103,8 +94,6 @@ Explore the transition from perception and reasoning to action.
 - Robot Foundation Models
 
 ### 2.7 Training and Inference Systems
-
-Develop the systems knowledge required to train and serve large-scale models.
 
 - Distributed Data Parallel
 - Fully Sharded Data Parallel
@@ -187,7 +176,6 @@ foundation-model-lab/
 │   └── model_evaluation/
 │
 ├── experiments/
-│
 ├── research/
 │   ├── papers/
 │   ├── notes/
@@ -202,150 +190,158 @@ foundation-model-lab/
     └── numerical/
 ```
 
-The repository will evolve incrementally. Directories should be introduced when there is a concrete learning or engineering need rather than created all at once.
+The repository evolves incrementally. Directories are introduced when there is a concrete learning or engineering need rather than created all at once.
 
-## 4. Learning and Implementation Philosophy
+## 4. Learning and Research Methodology
 
-This project follows a first-principles learning approach.
-
-### 4.1 Understand Before Implementing
+### 4.1 First-Principles Understanding
 
 For every important algorithm or model component:
 
 1. Understand the problem it solves.
-2. Derive the mathematical formulation.
-3. Understand the assumptions and limitations.
-4. Explain the mechanism in your own words.
-5. Implement it independently.
-6. Validate it through experiments.
+2. Study the mathematical foundations.
+3. Derive the important equations.
+4. Understand its assumptions and limitations.
+5. Explain the mechanism independently.
+6. Implement and validate the core logic.
+7. Compare the results with established baselines.
 
-### 4.2 Implement Core Algorithms from Scratch
+The objective is to develop the ability to reason about algorithms, not merely memorize their implementations.
 
-The purpose is not merely to use existing libraries, but to understand how the underlying algorithms work.
+### 4.2 Independent Implementation
 
-Important components should be independently implemented, including:
+Important learning objectives should be implemented independently.
 
-- Attention and Transformer blocks.
-- Tokenization algorithms.
-- Optimization algorithms.
-- REINFORCE, Actor-Critic, GAE, and PPO.
-- DPO and GRPO.
-- Core training loops.
-- Selected distributed training and GPU kernel components.
+Examples include:
 
-Mature libraries may be used for infrastructure and comparison, but should not replace the learning objectives of core implementations.
+- BPE Tokenizer
+- Attention and Transformer Blocks
+- Autograd and Optimization Components
+- REINFORCE, Actor-Critic, GAE, and PPO
+- DPO and GRPO
+- Selected training algorithms
+- Selected CUDA and Triton kernels
 
-### 4.3 Experimental Validation
+Independent implementation is a learning method, not a requirement to reinvent every component of the modern AI ecosystem.
+
+Mature libraries should be used when they are the appropriate engineering choice. Their behavior, assumptions, and limitations should still be understood.
+
+### 4.3 AI-Augmented Engineering
+
+AI tools are an integral part of the development workflow.
+
+They may be used to:
+
+- Explain mathematical concepts and algorithms.
+- Explore research papers and technical documentation.
+- Investigate unfamiliar codebases.
+- Explain APIs and framework internals.
+- Diagnose errors and suggest debugging strategies.
+- Review learner-written implementations.
+- Generate non-core infrastructure when appropriate.
+- Assist with experiment analysis and documentation.
+- Identify edge cases and potential failure modes.
+- Improve development efficiency.
+
+However, AI assistance must not replace the learner's responsibility for understanding, implementing, and validating core learning objectives.
+
+See [AGENTS.md](./AGENTS.md) for the detailed AI usage policy.
+
+## 5. Experimental Research
 
 An implementation is not considered complete simply because it runs.
 
-Each important experiment should include:
+Substantial experiments should include:
 
-- Mathematical correctness.
-- Unit tests and numerical tests.
-- Sanity checks.
-- Baseline comparisons.
-- Performance measurements where applicable.
-- Analysis of failure cases.
-- Written conclusions.
+- Research question
+- Theoretical background
+- Hypotheses
+- Experimental setup
+- Implementation decisions
+- Configuration and hyperparameters
+- Evaluation metrics
+- Results
+- Baseline comparisons
+- Ablation studies where appropriate
+- Failure analysis
+- Conclusions and limitations
 
-## 5. AI-Assisted Learning Policy
+Experiments should be reproducible whenever practical.
 
-AI coding agents are used as tutors, technical discussion partners, and reviewers—not as implementation substitutes.
+### Research Quality Standards
 
-The learner must independently write and understand the core implementation.
+- Validate mathematical correctness.
+- Use numerical tests and sanity checks.
+- Compare against meaningful baselines.
+- Report both successful and unsuccessful experiments.
+- Distinguish observed results from hypotheses.
+- Avoid unsupported performance claims.
+- Document hardware, software versions, and relevant configurations.
 
-Permitted assistance includes:
+## 6. Open Source and Technical Contributions
 
-- Explaining mathematical concepts and algorithms.
-- Answering conceptual questions.
-- Explaining programming language and library APIs.
-- Explaining error messages.
-- Providing debugging strategies and diagnostic suggestions.
-- Reviewing learner-written code at a conceptual level.
-- Suggesting edge cases, invariants, and testing strategies.
-- Discussing architecture trade-offs and performance bottlenecks.
+This repository is also a public record of technical growth and engineering work.
 
-Prohibited assistance includes:
+The project aims to contribute to the broader open-source ecosystem through:
 
-- Generating complete implementations of learning objectives.
-- Filling in TODOs or unfinished core algorithms.
-- Writing pseudocode that directly gives away the implementation.
-- Translating an assignment or implementation requirement into working code.
-- Directly modifying learner-owned implementation code.
-- Refactoring unfinished learning implementations into finished solutions.
+- Independent implementations of foundational algorithms.
+- Reproducible research and paper implementations.
+- Technical benchmarks and performance analysis.
+- Bug reports and minimal reproductions.
+- Documentation improvements.
+- Tests and correctness fixes.
+- Contributions to established foundation model projects.
 
-See [AGENTS.md](./AGENTS.md) for the detailed rules.
+Potential upstream communities include:
 
-## 6. Experiment Documentation
+- Hugging Face Transformers and TRL
+- veRL
+- OpenRLHF
+- vLLM
+- PyTorch
+- Other relevant LLM, RL, and embodied AI projects
 
-Every substantial experiment should be reproducible.
-
-An experiment should document:
-
-1. Research question.
-2. Background and theoretical basis.
-3. Hypotheses.
-4. Experimental setup.
-5. Implementation decisions.
-6. Configuration and hyperparameters.
-7. Evaluation metrics.
-8. Results.
-9. Analysis and conclusions.
-10. Limitations and next steps.
+The priority is meaningful technical contributions rather than maximizing repository count, commit count, or GitHub stars.
 
 ## 7. Engineering Principles
 
-- Prefer clarity and correctness over premature optimization.
-- Keep algorithms independent from training infrastructure.
+- Prefer correctness and clarity over premature optimization.
+- Separate algorithms from training infrastructure.
 - Separate mathematical logic from framework-specific implementations.
 - Use explicit configurations for experiments.
 - Keep experiments reproducible.
 - Add tests for important numerical operations.
 - Profile before optimizing.
-- Avoid unnecessary abstractions.
+- Use mature libraries where appropriate.
+- Understand critical dependencies rather than treating them as black boxes.
+- Use AI to accelerate engineering while retaining technical ownership.
 - Do not commit model weights, large datasets, or generated artifacts to Git.
 
-## 8. Long-Term Objective
-
-Build a systematic foundation for understanding and engineering foundation models.
+## 8. Long-Term Roadmap
 
 The intended progression is:
 
 **Deep Learning → Transformer → LLM → Pre-training → Post-training → Reinforcement Learning → Reasoning and Agents → Multimodal Models → VLA → World Models → Embodied Intelligence**
 
-The project is not intended to be a collection of copied implementations or tutorial notebooks. It is a continuously evolving record of independently acquired knowledge, implementations, experiments, and engineering capabilities.
+Training systems and engineering capabilities develop alongside this progression.
 
-## 9. Environment Setup
+The roadmap is not a rigid sequence. Research questions, experimental results, and advances in the field may change priorities.
 
-The project uses [uv](https://docs.astral.sh/uv/) for Python and dependency management.
+## 9. Success Criteria
 
-### 9.1 Requirements
+The success of this project is measured by demonstrated capabilities rather than the amount of code or documentation produced.
 
-- NVIDIA GPU with driver 580 or newer for CUDA 13.0 support.
-- [uv](https://docs.astral.sh/uv/getting-started/installation/) — it provisions the required Python automatically; no system Python setup is needed.
+Key indicators include:
 
-### 9.2 Quick Start
+- Ability to independently derive and implement important algorithms.
+- Ability to train and evaluate models.
+- Ability to reproduce and critically analyze research results.
+- Ability to diagnose complex model and system failures.
+- Ability to design meaningful experiments.
+- Ability to improve training or inference efficiency.
+- Quality and reproducibility of public research artifacts.
+- Meaningful contributions to established open-source projects.
 
-```bash
-# Install uv (see the uv documentation for alternative installation methods)
-curl -LsSf https://astral.sh/uv/install.sh | sh
+Ultimately, Foundation Model Lab is intended to become a continuously evolving body of independently acquired knowledge, validated experiments, engineering implementations, and open-source contributions.
 
-# Create the virtual environment and install all dependencies
-# (Python 3.14 is downloaded automatically based on .python-version)
-uv sync
-
-# Verify the installation
-uv run python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
-```
-
-### 9.3 Notes
-
-- `torch` is resolved from PyTorch's CUDA 13.0 index on Linux and Windows. On macOS it falls back to the CPU build from PyPI. The exact versions are pinned in `uv.lock` so `uv sync` reproduces the same environment everywhere.
-- This repository intentionally contains no regional package-mirror configuration. If PyPI is slow in your region, configure a mirror in your user-level uv config instead of committing it to the project, for example in `~/.config/uv/uv.toml`:
-
-  ```toml
-  [[index]]
-  url = "https://pypi.tuna.tsinghua.edu.cn/simple"
-  default = true
-  ```
+**Learn deeply. Build independently. Leverage AI. Contribute openly.**
