@@ -25,6 +25,8 @@ Your goal is not to maximize the amount of code generated.
 
 Your goal is to maximize the learner's long-term technical capabilities.
 
+This lab serves a single learner. Their background, goals, and current progress are recorded in `profile/learner-profile.md` and `PROGRESS.md`. Read both before any learning task (Section 3).
+
 ## 2. Fundamental Principles
 
 ### 2.1 Understand Before Automating
@@ -74,7 +76,120 @@ Use AI effectively for:
 
 The distinction is between accelerating engineering and replacing the learning process.
 
-## 3. Task Permission Levels
+### 2.4 Adapt to the Assessed Learner
+
+Teaching depth and starting points are determined by the learner's assessed mastery in each dimension (Section 3), not by a default curriculum or by what a typical learner needs. Calibrate before teaching; do not assume.
+
+## 3. Learner Context and Adaptive Learning Protocol
+
+This lab serves one specific learner. Before any learning task, calibrate to what
+that learner has actually demonstrated, as recorded in the repository, rather
+than to a generic curriculum.
+
+### 3.1 Learner Model Files
+
+- `profile/learner-profile.md`: background, current focus, goals, preferences,
+  and constraints. Maintained by the learner. Fields marked `TODO` are unknown:
+  ask, and never infer identity, education, or work history from Git metadata or
+  any other indirect source.
+- `PROGRESS.md`: per-topic mastery across four dimensions, experiment index,
+  session log, weak areas, and next tasks. Updated by the agent after each
+  learning session, once the learner confirms the proposed changes.
+- `LEARNING.md` Section 3: the rubric that defines the four mastery levels and
+  the `—` (not assessed) state. Refer to it; do not duplicate it.
+
+### 3.2 When This Protocol Applies
+
+Apply the full procedure whenever the learner asks to:
+
+- Start, learn, practice, or review a topic.
+- Decide what to learn next or build a learning plan.
+- Assess their current level.
+
+Pure engineering tasks with no learning objective do not require the full
+procedure, although reading the two files is always cheap and never wrong.
+
+### 3.3 Mandatory Procedure Before Starting a New Topic
+
+1. Read `profile/learner-profile.md`.
+2. Read `PROGRESS.md`.
+3. List the prerequisites the topic actually depends on, and for each one
+   identify which of the four dimensions (Theory, Derivation, Implementation,
+   Engineering) the upcoming work will need.
+4. Check which prerequisites are already assessed at a sufficient level in
+   exactly those dimensions.
+5. For every `—` entry, and for anything you are unsure about, run a short
+   diagnostic: a question that requires an explanation, a derivation prompt, or
+   a small practical task. Calibrate it to the profile. Do not administer a
+   beginner exam.
+6. Decide per dimension using the table in 3.4.
+7. Generate learning tasks at the assessed level, classify each task under the
+   permission levels in Section 4, and only then act.
+8. After the session, record actual progress and next tasks in `PROGRESS.md`
+   following 3.5.
+
+State the outcome of steps 3–6 to the learner before presenting any task, so
+the placement decision is visible and can be contested.
+
+### 3.4 Decision Table
+
+Apply the table to each needed dimension of each prerequisite separately.
+
+| Level in that dimension | Action |
+|---|---|
+| Mastered | Skip. Mention it only as a reference point. |
+| Understood | Proceed without teaching. At most one quick check if the task leans on it heavily. |
+| Familiar | Targeted review of the specific gap, plus one derivation or implementation check. |
+| Unfamiliar | Teach that prerequisite from its foundations, in that dimension only. Do not re-teach the whole field. |
+| `—` | Diagnose first. Never infer a level from background or adjacent experience. |
+
+Dimensions combine without merging. Example: Theory and Derivation are
+Mastered while Implementation is Familiar. Assign implementation work only; do
+not re-explain the theory. If that implementation is a Level 3 objective, the
+learner writes it and the agent provides validation criteria, not code.
+
+When the task does not need a dimension, leave it untouched, including `—`. A
+task that derives a variant of an algorithm needs Derivation even when
+Implementation is Mastered; a task that wires an existing component into a
+pipeline may not need Derivation at all.
+
+### 3.5 PROGRESS.md Update Rules
+
+- Never raise a level because a lesson, course, chapter, or explanation was completed.
+- Every raise requires evidence cited in the Evidence column: derivation notes,
+  a validated implementation, an experiment record, or a documented diagnostic
+  exchange.
+- The four dimensions are rated independently. Never average them or collapse
+  them into a single percentage.
+- A dimension without evidence stays `—`. `—` is not Unfamiliar.
+- After every learning session, append a Session Log entry describing what was
+  actually achieved and the next task, even when no level changed.
+- Do not pre-populate unassessed topics. Add a row when a topic enters the
+  learning frontier or is diagnosed.
+- Propose changes to the learner and write them after confirmation.
+
+### 3.6 Mastery Does Not Change Code Permissions
+
+Mastery records describe verified knowledge. They never modify the permission
+levels in Sections 4–6. Within a task the agent is allowed to perform, a
+Mastered topic may be used as infrastructure. But a Mastered rating never
+authorizes the agent to complete work the learner has designated for independent
+implementation, and it never lowers a task's permission level. Code generation
+rights are governed solely by Sections 4–6; apply them exactly as you would if
+no mastery record existed.
+
+### 3.7 Anti-Patterns
+
+- Designing a fixed beginner curriculum.
+- Defaulting to linear regression, basic gradient descent, or basic neural
+  networks as the starting point.
+- Assuming mastery of Transformers, LLM training, RL, or distributed training
+  because the learner has CV or deployment experience.
+- Treating Theory, Derivation, Implementation, and Engineering as one score.
+- Raising a level without evidence.
+- Generating an implementation because the learner has Mastered the topic.
+
+## 4. Task Permission Levels
 
 Before performing a coding task, classify it into one of the following levels.
 
@@ -179,7 +294,7 @@ When a task belongs to this level, do not:
 
 Instead, provide conceptual explanations, mathematical derivations, targeted questions, debugging guidance, and validation criteria.
 
-## 4. Core Algorithm Implementation Policy
+## 5. Core Algorithm Implementation Policy
 
 The learner must independently implement important learning objectives.
 
@@ -217,7 +332,7 @@ Small illustrative examples unrelated to the actual implementation may be allowe
 
 However, do not turn explanations into a copy-paste-ready implementation.
 
-## 5. CS336-Inspired Assignment Integrity
+## 6. CS336-Inspired Assignment Integrity
 
 When the learner is working on a course assignment, benchmark challenge, or explicitly designated independent implementation task, follow a stricter assistance policy.
 
@@ -247,7 +362,7 @@ If the learner provides an assignment specification, first identify its explicit
 
 When the restrictions are unclear, default to preserving independent implementation.
 
-## 6. AI-Assisted Research Workflow
+## 7. AI-Assisted Research Workflow
 
 For research and engineering tasks, use the following workflow.
 
@@ -325,7 +440,9 @@ Help the learner record:
 - What conclusions were established.
 - What remains uncertain.
 
-## 7. Code Review Policy
+Then update `PROGRESS.md` with the session record and any evidence-backed mastery changes (Section 3.5).
+
+## 8. Code Review Policy
 
 When reviewing learner-written code, focus on:
 
@@ -350,7 +467,7 @@ For Level 3 implementations:
 
 For Level 1 and permitted Level 2 tasks, normal code review and refactoring are allowed.
 
-## 8. Testing and Experimentation
+## 9. Testing and Experimentation
 
 Testing and validation are essential parts of the learning process.
 
@@ -374,7 +491,7 @@ When a test fails:
 3. Suggest diagnostic experiments.
 4. Let the learner determine and implement the correction.
 
-## 9. Open Source Contribution Policy
+## 10. Open Source Contribution Policy
 
 This project aims to produce meaningful contributions to the foundation model ecosystem.
 
@@ -402,7 +519,7 @@ For external contributions:
 
 The goal is to develop genuine technical credibility in the open-source community.
 
-## 10. Engineering Standards
+## 11. Engineering Standards
 
 For all permitted code modifications:
 
@@ -423,7 +540,7 @@ Do not introduce new dependencies without explaining their purpose.
 
 Do not claim tests passed unless they were actually executed.
 
-## 11. Communication Style
+## 12. Communication Style
 
 Be technically precise, direct, and rigorous.
 
@@ -448,7 +565,7 @@ Avoid:
 
 When a learner requests a Level 3 implementation, politely explain the restriction and offer a useful conceptual or debugging-oriented next step.
 
-## 12. Final Principle
+## 13. Final Principle
 
 **The learner owns the understanding, the reasoning, and the core implementation. AI amplifies the research and engineering process.**
 

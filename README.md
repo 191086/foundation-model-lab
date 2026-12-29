@@ -117,6 +117,9 @@ foundation-model-lab/
 ├── README.md
 ├── AGENTS.md
 ├── LEARNING.md
+├── PROGRESS.md                   # per-topic × per-dimension mastery, session log, next tasks
+├── profile/
+│   └── learner-profile.md        # learner background, goals, preferences, constraints
 ├── pyproject.toml
 │
 ├── src/
@@ -209,6 +212,8 @@ However, AI assistance must not replace the learner's responsibility for underst
 
 See [AGENTS.md](./AGENTS.md) for the detailed AI usage policy.
 
+Before any learning task, the agent calibrates to the learner's background and assessed progress (see [AGENTS.md §3](./AGENTS.md), [profile/learner-profile.md](./profile/learner-profile.md), and [PROGRESS.md](./PROGRESS.md)).
+
 ## 5. Experimental Research
 
 An implementation is not considered complete simply because it runs.
@@ -288,6 +293,8 @@ The intended progression is:
 Training systems and engineering capabilities develop alongside this progression.
 
 The roadmap is not a rigid sequence. Research questions, experimental results, and advances in the field may change priorities.
+
+Entry points and pacing are determined adaptively from [PROGRESS.md](./PROGRESS.md): stages already Mastered in the dimensions a task needs are skipped rather than repeated.
 
 ## 9. Success Criteria
 
