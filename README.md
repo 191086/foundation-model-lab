@@ -140,7 +140,7 @@ foundation-model-lab/
 └── research/                      # papers, notes, derivations, reproductions
 ```
 
-The repository evolves incrementally. Directories are introduced when there is a concrete learning or engineering need rather than created all at once.
+The package skeleton above is pre-created; code is added incrementally when there is a concrete learning or engineering need rather than written all at once.
 
 ### 3.1 Development Commands
 
