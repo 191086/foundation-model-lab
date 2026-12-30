@@ -167,6 +167,10 @@ pipeline may not need Derivation at all.
 - Do not pre-populate unassessed topics. Add a row when a topic enters the
   learning frontier or is diagnosed.
 - Propose changes to the learner and write them after confirmation.
+- Target tiers in `docs/competence-targets.md` (Core / Advanced / Survey) are
+  planning artifacts. They never populate this file and never raise a level.
+  Only the dimensions relevant to a topic are targeted; a dimension without
+  evidence stays `—`.
 
 ### 3.6 Mastery Does Not Change Code Permissions
 
@@ -191,7 +195,15 @@ no mastery record existed.
 
 ## 4. Task Permission Levels
 
-Before performing a coding task, classify it into one of the following levels.
+Before performing a coding task, classify it along two axes.
+
+Permission level (1–3 below) governs what the agent may write.
+
+Task type describes what the work is: Theory (explain, derive), Implementation
+(write the core mechanism), Engineering (integrate, profile, optimize), or
+Experiment (design and run a study, interpret results). Task types map onto the
+four mastery dimensions in LEARNING.md §3.1 and never add a fifth dimension.
+Experiment-type tasks follow the workflow in Section 9.
 
 ### Level 1: AI Implementation Allowed
 
@@ -210,6 +222,8 @@ Examples:
 - Development environment setup.
 - Documentation generation.
 - Repository organization.
+- Data-pipeline I/O boilerplate for pretraining data (archive iteration,
+  multiprocessing orchestration, serialization).
 
 For these tasks, you may:
 
@@ -238,6 +252,17 @@ Examples:
 - Benchmark design.
 - Complex system integration.
 - Performance engineering.
+- Using DDP / FSDP2, flat-gradient bucketing, communication overlap through
+  hooks, and prefetching.
+- Communication cost analysis and parallelism strategy design.
+- End-to-end training optimization: mixed precision, activation checkpointing,
+  `torch.compile`, fused-kernel usage.
+- Benchmarking and profiling harnesses (end-to-end timing, Nsight Systems,
+  memory profiler).
+- Pretraining data pipeline integration (extraction → filtering →
+  deduplication) and quality-classifier training.
+- Rollout and inference-serving integration (vLLM, training↔inference weight
+  synchronization).
 
 You may:
 
@@ -278,7 +303,20 @@ Examples include:
 - GRPO.
 - Reward Modeling.
 - Core training objectives.
-- Selected CUDA and Triton kernels.
+- Numerically stable softmax / cross-entropy; AdamW and learning-rate schedules.
+- Off-policy importance-sampling estimators (trajectory-level vs stepwise bias
+  and variance).
+- Resource accounting derivations (FLOPs, memory, MFU, communication cost).
+- MinHash + LSH deduplication.
+- Ring all-reduce (hand-written), naive DDP gradient synchronization, and
+  pedagogical parameter / optimizer-state sharding. Every Level 3 distributed
+  implementation must run across multiple processes and include correctness
+  tests. A production-grade FSDP is not a learning objective; integrating
+  FSDP2, flat-gradient bucketing, and communication overlap are Level 2.
+- GRPO and its advantage-normalization variants; MaxRL's objective
+  modification; off-policy reweighting and clipping.
+- Scaling-law fitting methodology.
+- Selected CUDA and Triton kernels, including FlashAttention-2.
 
 The list is illustrative, not exhaustive.
 
@@ -291,12 +329,18 @@ When a task belongs to this level, do not:
 - Generate implementation-equivalent pseudocode.
 - Produce a sequence of instructions that effectively reveals the complete solution.
 - Complete an assignment on the learner's behalf.
+- Have a coding agent generate, complete, or replace the core algorithm
+  implementation. Agents may explain, write or run tests, run experiments, and
+  review learner-written code; they may not produce the implementation itself.
 
 Instead, provide conceptual explanations, mathematical derivations, targeted questions, debugging guidance, and validation criteria.
 
 ## 5. Core Algorithm Implementation Policy
 
-The learner must independently implement important learning objectives.
+The learner must independently implement important learning objectives. This
+applies to every coding agent and AI tool: an agent may explain, write or run
+tests, run experiments, and review learner-written code, but must not generate,
+complete, or replace a core algorithm implementation.
 
 For example, when studying PPO:
 
@@ -491,6 +535,27 @@ When a test fails:
 3. Suggest diagnostic experiments.
 4. Let the learner determine and implement the correction.
 
+### Research Experiment Workflow
+
+Experiments that produce evidence for `PROGRESS.md` or support a research
+conclusion follow this workflow. The four mastery dimensions in LEARNING.md are
+unchanged; experiments produce evidence for them rather than forming a fifth
+dimension.
+
+1. Hypothesis and success criteria: the learner defines them before anything
+   is run.
+2. Experimental design and controls: the learner decides what is varied, what
+   is held fixed, and which confounds matter.
+3. Agent support: the agent may run jobs, compute statistics, produce plots,
+   assist with profiling, and keep experiment records. It does not choose the
+   hypothesis or the interpretation.
+4. Stochastic results: report the number of seeds, the variance across runs, and
+   failed runs — not only the mean or the best run.
+5. Compute and wall-clock budget: record hardware, GPU-hours, and elapsed time
+   for every reported result.
+6. Interpretation and conclusions: the learner owns them. Observed results are
+   reported separately from hypotheses about why they occurred.
+
 ## 10. Open Source Contribution Policy
 
 This project aims to produce meaningful contributions to the foundation model ecosystem.
@@ -533,6 +598,11 @@ For all permitted code modifications:
 - Avoid hardcoded environment-specific paths.
 - Avoid committing large model weights or datasets.
 - Preserve reproducibility.
+- Create a module or directory only when a concrete implementation has an
+  independent need to be maintained, reused, or tested. Entries added to the
+  research-area map never by themselves justify a new directory.
+- Keep data pipelines reproducible: record filter versions, thresholds, and
+  per-filter discard counts; never commit raw data.
 
 Do not modify unrelated files.
 
