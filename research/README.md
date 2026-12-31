@@ -36,11 +36,16 @@ evidence cited in `PROGRESS.md`. A knowledge note is organized by area rather
 than by paper because a knowledge point is usually built from several sources and
 sessions; it cites the reading notes under `<paper-or-topic>/`.
 
-Headings are English; content is written in the learner's language; technical
-terms and math stay in English, as in `PROGRESS.md`. Tag items as `[learner]`
-(said or written by the learner), `[agent]` (explained by the agent), or
-`[unresolved]`. For a Level 3 objective the note holds no solution code or
-implementation-equivalent pseudocode (AGENTS.md §4–6).
+Note language is customizable. Default, as in `PROGRESS.md`: headings are
+English; content is written in the learner's language; technical terms and math
+stay in English. A global default may be recorded in `profile/learner-profile.md`
+§5 as `Note language:`; a single note overrides it with a `Language:` field in
+its meta block; with neither set, the default applies. Field values: `zh` —
+headings and content in Chinese, technical terms and math in English; `en` —
+fully in English; any other value is read as a plain description of the intended
+mix. Tag items as `[learner]` (said or written by the learner), `[agent]`
+(explained by the agent), or `[unresolved]`. For a Level 3 objective the note
+holds no solution code or implementation-equivalent pseudocode (AGENTS.md §4–6).
 
 ```markdown
 # <Topic>
@@ -49,6 +54,7 @@ implementation-equivalent pseudocode (AGENTS.md §4–6).
 - Prerequisites: <topics relied on, with their PROGRESS.md levels>
 - PROGRESS.md row: <Area | Topic>
 - Status: <what is done, what is next>
+- Language: <optional: zh / en / free text; omit for the default>
 
 ## 1. Problem and Motivation
 ## 2. Key Concepts

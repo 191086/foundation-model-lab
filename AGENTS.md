@@ -227,8 +227,12 @@ note structure are defined in `research/README.md`.
 - Paper reading notes stay at `research/<paper-or-topic>/notes.md`. A knowledge
   note is organized by area because a knowledge point is usually built from
   several sources and sessions.
-- As in `PROGRESS.md`: headings and structure in English, content in the
-  learner's language, technical terms and math in English.
+- Note language is customizable. Default, as in `PROGRESS.md`: headings and
+  structure in English, content in the learner's language, technical terms and
+  math in English. A global default may be recorded in
+  `profile/learner-profile.md` §5 (`Note language:`), and a single note may
+  override it with a `Language:` field in its meta block; with neither set, the
+  default applies. Presets and values are defined in `research/README.md`.
 
 ## 4. Task Permission Levels
 
