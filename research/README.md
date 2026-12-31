@@ -1,10 +1,14 @@
 # Research
 
-Papers, reading notes, derivations, and paper reproductions. One directory per
-paper or research topic:
+Papers, reading notes, derivations, and paper reproductions, plus the knowledge
+notes recorded while a knowledge point is learned. One directory per paper or
+research topic, and one note per knowledge point under `notes/`:
 
 ```text
 research/
+├── notes/
+│   └── <area>/           # research area from README Section 2, kebab-case
+│       └── <topic>.md    # knowledge note for one knowledge point (AGENTS.md §3.8)
 └── <paper-or-topic>/
     ├── notes.md          # reading notes: summary, working through the paper's math, questions
     ├── derivation.md     # optional: independent from-scratch derivation (Derivation evidence)
@@ -20,3 +24,48 @@ it only when the derivation is itself a learning objective.
 
 Runnable implementations live in `src/fml/`; experiment scripts and records
 live in `experiments/`.
+
+## Knowledge Notes
+
+A knowledge note (`notes/<area>/<topic>.md`) records the interaction between the
+agent and the learner while a knowledge point is learned, practiced, or reviewed
+(AGENTS.md §3.8). The agent maintains it during the session. The learner's
+answers and derivations are recorded faithfully and tagged, because they are the
+evidence cited in `PROGRESS.md`. A knowledge note is organized by area rather
+than by paper because a knowledge point is usually built from several sources and
+sessions; it cites the reading notes under `<paper-or-topic>/`.
+
+Headings are English; content is written in the learner's language; technical
+terms and math stay in English, as in `PROGRESS.md`. Tag items as `[learner]`
+(said or written by the learner), `[agent]` (explained by the agent), or
+`[unresolved]`. For a Level 3 objective the note holds no solution code or
+implementation-equivalent pseudocode (AGENTS.md §4–6).
+
+```markdown
+# <Topic>
+
+- Area: <research area>
+- Prerequisites: <topics relied on, with their PROGRESS.md levels>
+- PROGRESS.md row: <Area | Topic>
+- Status: <what is done, what is next>
+
+## 1. Problem and Motivation
+## 2. Key Concepts
+## 3. Derivations
+## 4. Diagnostics
+## 5. Implementation Notes
+## 6. Pitfalls and Failure Modes
+## 7. Open Questions
+## 8. References
+
+## Session Log
+
+### YYYY-MM-DD — <what was done> — <dimensions exercised> — PROGRESS.md Session N
+```
+
+Sections 1–2 hold Theory; section 3 one subsection per result, each tagged;
+section 4 each diagnostic question with the learner's answer and an assessment;
+section 5 design decisions, tensor shapes, validation criteria, and paths into
+the learner's code; section 8 papers, documentation, and code paths. Revise the
+top sections as understanding deepens and append to the Session Log; past
+session entries are not rewritten.

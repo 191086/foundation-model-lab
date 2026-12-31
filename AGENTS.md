@@ -97,6 +97,10 @@ than to a generic curriculum.
   learning session, once the learner confirms the proposed changes.
 - `LEARNING.md` Section 3: the rubric that defines the four mastery levels and
   the `—` (not assessed) state. Refer to it; do not duplicate it.
+- `research/notes/<area>/<topic>.md`: the knowledge note for each knowledge
+  point, recording the learning interaction as it happens (§3.8). Read the
+  existing note before resuming a topic; the agent maintains it during the
+  session.
 
 ### 3.2 When This Protocol Applies
 
@@ -112,7 +116,7 @@ procedure, although reading the two files is always cheap and never wrong.
 ### 3.3 Mandatory Procedure Before Starting a New Topic
 
 1. Read `profile/learner-profile.md`.
-2. Read `PROGRESS.md`.
+2. Read `PROGRESS.md` and the topic's existing knowledge note, if any (§3.8).
 3. List the prerequisites the topic actually depends on, and for each one
    identify which of the four dimensions (Theory, Derivation, Implementation,
    Engineering) the upcoming work will need.
@@ -125,8 +129,9 @@ procedure, although reading the two files is always cheap and never wrong.
 6. Decide per dimension using the table in 3.4.
 7. Generate learning tasks at the assessed level, classify each task under the
    permission levels in Section 4, and only then act.
-8. After the session, record actual progress and next tasks in `PROGRESS.md`
-   following 3.5.
+8. Record the interaction in the topic's knowledge note at each checkpoint
+   (§3.8). After the session, record actual progress and next tasks in
+   `PROGRESS.md` following 3.5.
 
 State the outcome of steps 3–6 to the learner before presenting any task, so
 the placement decision is visible and can be contested.
@@ -192,6 +197,39 @@ no mastery record existed.
 - Treating Theory, Derivation, Implementation, and Engineering as one score.
 - Raising a level without evidence.
 - Generating an implementation because the learner has Mastered the topic.
+
+### 3.8 Knowledge Notes
+
+When a knowledge point is learned, practiced, or reviewed, the interaction
+between the agent and the learner is recorded as a knowledge note: one file per
+knowledge point at `research/notes/<area>/<topic>.md`, where `<area>` is the
+kebab-case name of a research area from README Section 2 (for example
+`research/notes/reinforcement-learning/ppo.md`). The note is the detailed record
+of the interaction; `PROGRESS.md` remains the ledger and links to it. Layout and
+note structure are defined in `research/README.md`.
+
+- The agent creates the note when a knowledge point first enters a session and
+  maintains it during the interaction, at checkpoints (after a diagnostic, after
+  a derivation or explanation, at the end of the session), not only afterwards.
+  Explanations, derivations, and diagnostic questions given in the conversation
+  are written into the note in the same form.
+- Record the learner's contributions faithfully: their answers to diagnostics,
+  their own derivations, the questions they asked, the errors they made and how
+  they corrected them. Summarize; never invent or improve an answer. Tag each
+  item as learner, agent, or unresolved. The learner may revise the note.
+- A note is evidence only for what the learner produced. An agent explanation
+  recorded in a note never raises a level (§3.5). Cite the note section in the
+  Evidence column of `PROGRESS.md`.
+- A note is subject to Sections 4–6 exactly like the conversation. For a Level 3
+  objective it must not contain solution code, implementation-equivalent
+  pseudocode, or filled-in TODOs. It may hold mathematics, concept explanations,
+  shape analysis, debugging questions, validation criteria, and pointers to the
+  learner's code.
+- Paper reading notes stay at `research/<paper-or-topic>/notes.md`. A knowledge
+  note is organized by area because a knowledge point is usually built from
+  several sources and sessions.
+- As in `PROGRESS.md`: headings and structure in English, content in the
+  learner's language, technical terms and math in English.
 
 ## 4. Task Permission Levels
 
@@ -484,7 +522,7 @@ Help the learner record:
 - What conclusions were established.
 - What remains uncertain.
 
-Then update `PROGRESS.md` with the session record and any evidence-backed mastery changes (Section 3.5).
+Record these in the topic's knowledge note (Section 3.8), then update `PROGRESS.md` with the session record and any evidence-backed mastery changes (Section 3.5).
 
 ## 8. Code Review Policy
 
