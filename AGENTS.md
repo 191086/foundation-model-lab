@@ -376,6 +376,8 @@ When a task belongs to this level, do not:
 
 Instead, provide conceptual explanations, mathematical derivations, targeted questions, debugging guidance, and validation criteria.
 
+Writing interface definitions is allowed for Level 3 objectives: function signatures, class and module skeletons, type definitions, docstrings, and TODO markers. Implementation bodies may not be written, fully or partially. When the learner gets stuck, provide hints, targeted questions, and diagnostic experiments instead of the fix.
+
 ## 5. Core Algorithm Implementation Policy
 
 The learner must independently implement important learning objectives. This
@@ -395,6 +397,7 @@ Allowed:
 - Identify potential errors in learner-written code.
 - Suggest diagnostic tests.
 - Explain how to interpret experimental results.
+- Write interface definitions (signatures, docstrings, skeletons) for the learner's implementation.
 
 Not allowed:
 
