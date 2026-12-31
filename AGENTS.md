@@ -98,9 +98,8 @@ than to a generic curriculum.
 - `LEARNING.md` Section 3: the rubric that defines the four mastery levels and
   the `—` (not assessed) state. Refer to it; do not duplicate it.
 - `research/notes/<area>/<topic>.md`: the knowledge note for each knowledge
-  point, recording the learning interaction as it happens (§3.8). Read the
-  existing note before resuming a topic; the agent maintains it during the
-  session.
+  point, written once the knowledge point is completed (§3.8). Read the
+  existing note before resuming a topic.
 
 ### 3.2 When This Protocol Applies
 
@@ -129,9 +128,9 @@ procedure, although reading the two files is always cheap and never wrong.
 6. Decide per dimension using the table in 3.4.
 7. Generate learning tasks at the assessed level, classify each task under the
    permission levels in Section 4, and only then act.
-8. Record the interaction in the topic's knowledge note at each checkpoint
-   (§3.8). After the session, record actual progress and next tasks in
-   `PROGRESS.md` following 3.5.
+8. Once a knowledge point is completed, consolidate the interaction into its
+   knowledge note (§3.8). After the session, record actual progress and next
+   tasks in `PROGRESS.md` following 3.5.
 
 State the outcome of steps 3–6 to the learner before presenting any task, so
 the placement decision is visible and can be contested.
@@ -208,11 +207,11 @@ kebab-case name of a research area from README Section 2 (for example
 of the interaction; `PROGRESS.md` remains the ledger and links to it. Layout and
 note structure are defined in `research/README.md`.
 
-- The agent creates the note when a knowledge point first enters a session and
-  maintains it during the interaction, at checkpoints (after a diagnostic, after
-  a derivation or explanation, at the end of the session), not only afterwards.
-  Explanations, derivations, and diagnostic questions given in the conversation
-  are written into the note in the same form.
+- Write the note only once the knowledge point is completed — not while the
+  interaction is in progress. Until then the conversation itself is the record;
+  an in-progress point appears only in the `PROGRESS.md` Session Log (§3.5).
+  At completion, consolidate the explanations, derivations, and diagnostic
+  questions given in the conversation into the note in the same form.
 - Record the learner's contributions faithfully: their answers to diagnostics,
   their own derivations, the questions they asked, the errors they made and how
   they corrected them. Summarize; never invent or improve an answer. Tag each

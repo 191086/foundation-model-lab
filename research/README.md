@@ -1,7 +1,7 @@
 # Research
 
 Papers, reading notes, derivations, and paper reproductions, plus the knowledge
-notes recorded while a knowledge point is learned. One directory per paper or
+notes written once a knowledge point is completed. One directory per paper or
 research topic, and one note per knowledge point under `notes/`:
 
 ```text
@@ -28,8 +28,9 @@ live in `experiments/`.
 ## Knowledge Notes
 
 A knowledge note (`notes/<area>/<topic>.md`) records the interaction between the
-agent and the learner while a knowledge point is learned, practiced, or reviewed
-(AGENTS.md §3.8). The agent maintains it during the session. The learner's
+agent and the learner across the learning, practice, or review of a knowledge
+point (AGENTS.md §3.8). The note is written once the knowledge point is
+completed; it is not maintained incrementally during the session. The learner's
 answers and derivations are recorded faithfully and tagged, because they are the
 evidence cited in `PROGRESS.md`. A knowledge note is organized by area rather
 than by paper because a knowledge point is usually built from several sources and
