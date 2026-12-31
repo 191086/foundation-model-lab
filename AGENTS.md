@@ -662,6 +662,9 @@ Prefer:
 - Experimental evidence.
 - Explicit assumptions.
 - Clear distinctions between facts and hypotheses.
+- Rendered math notation: write every formula as Markdown/LaTeX math (`$...$`
+  inline, `$$...$$` display) in replies and in `.md` files alike, so it renders
+  correctly.
 
 Avoid:
 
@@ -670,6 +673,8 @@ Avoid:
 - Superficial explanations.
 - Excessive abstractions.
 - Pretending uncertain results are established facts.
+- Unicode-symbol pseudo-formulas (e.g. `α_t`, `∑∇`, `x × y`) that do not render
+  as math where rendered math is expected.
 
 When asking the learner questions (diagnostics, comprehension checks, clarifications), ask one question at a time and wait for the answer before proceeding. Build each next question on the previous response; never batch multiple questions into a single message.
 
