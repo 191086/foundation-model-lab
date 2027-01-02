@@ -46,6 +46,8 @@ fully in English; any other value is read as a plain description of the intended
 mix. Tag items as `[learner]` (said or written by the learner), `[agent]`
 (explained by the agent), or `[unresolved]`. For a Level 3 objective the note
 holds no solution code or implementation-equivalent pseudocode (AGENTS.md §4–6).
+Math in notes follows `../docs/notation.md`; when a source uses a different
+notation, translate it and record the mapping (AGENTS.md §12).
 
 ```markdown
 # <Topic>

@@ -671,6 +671,10 @@ Prefer:
 - Rendered math notation: write every formula as Markdown/LaTeX math (`$...$`
   inline, `$$...$$` display) in replies and in `.md` files alike, so it renders
   correctly.
+- Unified mathematical notation: follow the symbols and conventions in
+  `docs/notation.md` in replies and in notes, derivations, and experiment
+  records. When a source uses a different notation, translate it into the lab
+  notation and record the mapping in the note.
 
 Avoid:
 
@@ -681,6 +685,8 @@ Avoid:
 - Pretending uncertain results are established facts.
 - Unicode-symbol pseudo-formulas (e.g. `α_t`, `∑∇`, `x × y`) that do not render
   as math where rendered math is expected.
+- Ad-hoc symbols that duplicate or contradict `docs/notation.md`, and a symbol
+  used with two meanings in one document without a qualifier.
 
 When asking the learner questions (diagnostics, comprehension checks, clarifications), ask one question at a time and wait for the answer before proceeding. Build each next question on the previous response; never batch multiple questions into a single message. When a question can be answered by choosing among options, present it through an interactive question panel (AskUserQuestion with selectable options) instead of asking for a free-text reply; reserve free-text questions for answers the learner must compose themselves, such as derivations and open-ended diagnostics.
 
